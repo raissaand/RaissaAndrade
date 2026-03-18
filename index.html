@@ -1,0 +1,507 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <title>Raissa Andrade</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+      <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+      <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Courier Prime', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #ffffff;
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      margin-top: 56px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 2rem;
+      border-bottom: 1px solid #ffffff;
+      background-color: #fff;
+      color: #b01111;
+      width: 100%;
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease-in-out;
+      transform: translateY(0);
+    }
+    header.hidden { transform: translateY(-100%); }
+    .logo { font-weight: bold; font-size: 1.5rem; color: #a52525; }
+    .nav-links { list-style: none; display: flex; gap: 1.5rem; }
+    nav { flex-grow: 5; display: flex; justify-content: center; align-items: center; }
+    .nav-links a { text-decoration: none; color: #a52525; font-weight: 500; transition: color 0.2s, border-bottom 0.2s; padding-bottom: 2px; }
+    .nav-links a:hover { color: #781b1b; border-bottom: 2px solid #a52525; }
+    .nav-links a.active { border-bottom: 2px solid #a52525; padding-bottom: 2px; color: #a52525; }
+    .theme-toggle { cursor: pointer; font-size: 1.2rem; }
+
+    .hero {
+      text-align: center;
+      padding: 0 2rem;
+      background: radial-gradient(circle, rgba(255,235,235,0.3), transparent);
+      min-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+    .highlight { color: #a52525; font-weight: bold; }
+    .hero h2 { font-size: 1.5rem; margin-bottom: 1rem; color: #666; }
+    .hero p { font-size: 1rem; margin-bottom: 2rem; color: #777; }
+    .buttons { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+    .primary-btn, .secondary-btn {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      font-family: 'Courier Prime', monospace;
+    }
+    .primary-btn { background-color: #a52525; color: white; transition: background-color 0.2s, transform 0.2s; }
+    .primary-btn:hover { background-color: #781b1b; transform: scale(1.05); }
+    .secondary-btn { background-color: white; border: 1px solid #ddd; color: #333; transition: border-color 0.2s, color 0.2s, transform 0.2s; }
+    .secondary-btn:hover { border-color: #a52525; color: #a52525; transform: scale(1.05); }
+    .social-icons a { display: inline-block; margin-right: 10px; font-size: 24px; color: #333; text-decoration: none; }
+    .social-icons a:hover { color: #992828; }
+
+
+    .section-divider { width: 80px; height: 4px; background: linear-gradient(90deg, #a52525, #e07070); border-radius: 2px; margin: 0 auto 40px auto; }
+    /* SOBRE */
+    .about-me-background {
+      background-color: #a52525c0;
+      padding: 80px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .about-me-content { max-width: 1200px; display: flex; align-items: flex-start; gap: 40px; }
+    .about-me-content h1 { font-size: 2em; color: #ffffff; margin-bottom: 30px; }
+    .about-me-content p { color: #ffffff; line-height: 1.7; margin-bottom: 20px; font-size: 1.15em; }
+    .about-me-content strong { background-color: rgba(255,255,255,0.15); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+    .about-me-content p:first-of-type { font-weight: bold; }
+    .profile-image { width: 220px; height: 220px; flex-shrink: 0; margin: 0; order: 1; }
+    .profile-image img { width: 220px; height: 220px; border-radius: 16px; object-fit: cover; display: block; box-shadow: 0 8px 24px rgba(165,37,37,0.25); transition: transform 0.3s ease; }
+    .profile-image img:hover { transform: scale(1.03); }
+    .about-me-text { flex: 1; text-align: left; }
+
+    /* SKILLS */
+    .skills { padding: 60px 20px; text-align: center; background-color: #fff; margin-top: 90px; margin-bottom: 100px; }
+    .skills h2 { font-size: 2em; color: #333; margin-bottom: 40px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+    .skill-card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 0 15px rgba(255,0,0,0.5); transition: box-shadow 0.3s ease; text-align: center; }
+    .skill-card:hover { box-shadow: 0 0 25px rgba(255,0,0,0.8); }
+    .skill-icon { font-size: 2.5em; color: #a52525; margin-bottom: 20px; }
+    .skill-card h3 { font-size: 1.5em; color: #333; margin-bottom: 10px; }
+    .skill-card p { color: #555; line-height: 1.6; }
+    .skill-tech-icons { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; font-size: 1.4em; color: #a52525; opacity: 0.75; }
+
+    /* PROJETOS */
+    .projects { padding: 80px 20px; text-align: center; background-color: #a52525d5; }
+    .projects h2 { font-size: 2.5em; color: #ffffff; margin-bottom: 10px; }
+    .projects-subtitle { color: #ffffff; margin-bottom: 40px; font-size: 1em; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+    .project-card {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    .project-card-header { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 2px solid #f0e0e0; }
+    .project-type {
+      display: inline-block;
+      background-color: #a52525;
+      color: #fff;
+      font-size: 0.72em;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .project-type.figma-badge { background-color: #7c3aed; }
+    .project-card h3 { font-size: 1.5em; color: #333; margin-bottom: 10px; }
+    .project-card p { color: #555; line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
+    .project-tags { margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { display: inline-block; background-color: #f5eded; color: #a52525; padding: 4px 10px; border-radius: 5px; font-size: 0.85em; border: 1px solid #e8d0d0; }
+    .project-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; }
+    .project-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #333;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.92em;
+      padding: 6px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .project-links a:hover { background-color: #a52525; color: #fff; border-color: #a52525; }
+
+    /* CONTATO */
+    .get-in-touch { padding: 80px 20px; text-align: center; background-color: #fff; }
+    .get-in-touch h2 { font-size: 2.5em; color: #333; margin-bottom: 10px; }
+    .get-in-touch-subtitle { color: #777; margin-bottom: 40px; font-size: 1em; }
+    .get-in-touch-container { display: flex; flex-wrap: wrap; max-width: 900px; margin: 0 auto; gap: 30px; align-items: flex-start; }
+    .contact-form { flex: 1 1 400px; text-align: left; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 5px; color: #333; font-weight: bold; }
+    .form-group input[type="text"], .form-group input[type="email"], .form-group textarea {
+      width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;
+      font-size: 1em; background-color: #f9f9f9; font-family: 'Courier Prime', monospace;
+    }
+    .form-group textarea { min-height: 100px; }
+    .submit-button {
+      background-color: #a52525; color: white; padding: 12px 20px;
+      border: none; border-radius: 5px; cursor: pointer; font-size: 1em;
+      font-weight: bold; transition: background-color 0.3s ease; font-family: 'Courier Prime', monospace;
+    }
+    .submit-button:hover { background-color: #781b1b; }
+    .contact-info { flex: 1 1 250px; }
+    .info-card { background-color: #f9f9f9; padding: 20px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 20px; display: flex; align-items: center; }
+    .info-card i { font-size: 1.5em; color: #a52525; margin-right: 15px; }
+    .info-text h3 { color: #333; margin-bottom: 5px; font-size: 1.1em; font-weight: bold; }
+    .info-text p { color: #555; font-size: 1em; }
+    .info-text a { color: #333; text-decoration: none; }
+    .info-text a:hover { color: #a52525; }
+
+    /* FOOTER */
+    .main-footer { background-color: #822929fc; color: #ffffff; padding: 20px 0; text-align: center; font-size: 0.9em; }
+    .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .footer-social a { color: #f4f4f4; margin: 0 10px; font-size: 1.2em; text-decoration: none; opacity: 0.8; transition: opacity 0.3s ease; }
+    .footer-social a:hover { opacity: 1; }
+
+    /* FOTO */
+    .profile-image { width: 220px; height: 220px; flex-shrink: 0; margin: 0; order: 1; }
+    .profile-image img { width: 220px; height: 220px; border-radius: 16px; object-fit: cover; display: block; box-shadow: 0 8px 24px rgba(165,37,37,0.25); transition: transform 0.3s ease; }
+    .profile-image img:hover { transform: scale(1.03); }
+    .about-me-text { flex: 1; text-align: left; }
+
+    /* FADE IN */
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* SCROLL MARGINS */
+    #home { scroll-margin-top: 100px; }
+    #sobre { scroll-margin-top: 180px; }
+    #skills { scroll-margin-top: 180px; }
+    #projetos { scroll-margin-top: 80px; }
+    #contato { scroll-margin-top: -30px; }
+
+    /* RESPONSIVO */
+    @media (max-width: 768px) {
+      body { margin-top: 48px; }
+      .hero { padding: 0 1.5rem; }
+      .hero h1 { font-size: 2.5rem; }
+      .hero h2 { font-size: 1.2rem; }
+      .buttons { flex-direction: column; align-items: center; gap: 0.8rem; }
+      .skills { padding: 40px 15px; }
+      .skills-grid { grid-template-columns: 1fr; gap: 20px; }
+      .projects { padding: 60px 15px; }
+      .projects h2 { font-size: 2em; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .get-in-touch { padding: 60px 15px; }
+      .get-in-touch-container { flex-direction: column; }
+      .about-me-content { flex-direction: column; align-items: center; gap: 20px; }
+      .profile-image { order: 1; margin-bottom: 20px; }
+    }
+    @media (max-width: 600px) {
+      .footer-content { flex-direction: column; text-align: center; }
+      .footer-social { margin-top: 10px; }
+    }
+    @media (min-width: 1200px) {
+      .hero h1 { font-size: 4rem; }
+    }
+      </style>
+    </head>
+    <body>
+
+    <header id="main-header">
+      <div class="logo">R</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="theme-toggle">?</div>
+    </header>
+
+    <main class="main" id="home">
+      <div class="container">
+
+        <section class="hero">
+          <div class="hero-content">
+            <h1>Olá, me chamo <span class="highlight">Raissa</span></h1>
+            <h2>Desenvolvedora Full-stack</h2>
+            <p>Aprendendo, evoluindo e criando tecnologia que faz a diferença.</p>
+            <div class="buttons">
+              <a href="#contato" class="primary-btn">Entrar em Contato</a>
+              <a href="https://docs.google.com/document/d/199fSAW_nZKruB_G5rhlnJJtkfFivEwWSq3P55bPj2eo/edit?tab=t.0f" target="_blank" class="secondary-btn">⬇ Baixar Currículo</a>
+            </div>
+            <div class="social-icons">
+              <a href="https://linkedin.com/in/raissa-andrade-6b519b303" target="_blank"><i class="fab fa-linkedin"></i></a>
+              <a href="https://github.com/raissaand" target="_blank"><i class="fab fa-github"></i></a>
+              <a href="mailto:raissaandradesantos8@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="about-me-background fade-in" id="sobre">
+          <div class="about-me-content">
+            <div class="profile-image">
+              <img src="./assets/fotos/WhatsApp Image 2025-05-12 at 22.23.12.jpeg" alt="Foto">
+            </div>
+            <div class="about-me-text">
+              <h1>Sobre Mim</h1>
+              <p>Estudante de Análise e Desenvolvimento de Sistemas com experiência em desenvolvimento web, mobile e back-end. Participante do programa Jovem Tech do Governo de Sergipe e com vivência em iniciação científica.</p>
+              <p>Minha jornada no mundo da tecnologia começou com o desenvolvimento web, onde adquiri experiência prática com HTML, CSS e JavaScript, além de construir aplicações back-end com Node.js. Participei do <strong>Jovem Tech</strong>, programa de formação tecnológica do Governo de Sergipe, e também tive a experiência de realizar <strong>iniciação científica</strong>, o que me proporcionou uma visão mais analítica e aprofundada na área de tecnologia.</p>
+              <p>Atualmente, além de continuar evoluindo no desenvolvimento web e back-end com Java e seus frameworks, estou expandindo minha atuação para o <strong>desenvolvimento mobile com Flutter</strong>, criando aplicações nativas para Android e iOS com foco em performance e experiência do usuário. Acredito que a constante evolução é chave na área de tecnologia e estou sempre em busca de novos desafios e aprendizados.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="skills fade-in" id="habilidades">
+          <h2>Minhas Habilidades</h2>
+          <div class="section-divider"></div>
+          <div class="skills-grid">
+            <div class="skill-card fade-in">
+              <div class="skill-icon"><i class="fas fa-code"></i></div>
+              <h3>Full Stack Development</h3>
+              <div class="skill-tech-icons"><i class="fab fa-html5"></i><i class="fab fa-css3-alt"></i><i class="fab fa-js-square"></i><i class="fab fa-node-js"></i><i class="fab fa-java"></i></div>
+              <p>HTML, CSS, JavaScript, Python, Node.js, Vue.js e Java</p>
+            </div>
+            <div class="skill-card fade-in">
+              <div class="skill-icon"><i class="fas fa-mobile-alt"></i></div>
+              <h3>Mobile</h3>
+              <div class="skill-tech-icons"><i class="fab fa-android"></i><i class="fab fa-apple"></i></div>
+              <p>Flutter e Dart, apps nativos para Android e iOS com foco em performance e UX.</p>
+            </div>
+            <div class="skill-card fade-in">
+              <div class="skill-icon"><i class="fas fa-database"></i></div>
+              <h3>Banco de Dados</h3>
+              <div class="skill-tech-icons"><i class="fas fa-database"></i><i class="fas fa-server"></i></div>
+              <p>MySQL, PostgreSQL, SQLite e noções de SQL e NoSQL</p>
+            </div>
+            <div class="skill-card fade-in">
+              <div class="skill-icon"><i class="fas fa-users"></i></div>
+              <h3>Colaboração</h3>
+              <div class="skill-tech-icons"><i class="fab fa-github"></i><i class="fab fa-git-alt"></i><i class="fas fa-users"></i></div>
+              <p>Git, GitHub e trabalho em equipe no ambiente acadêmico e em projetos externos.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="projects fade-in" id="projetos">
+          <h2>Projetos</h2>
+          <div class="section-divider" style="background: linear-gradient(90deg, #fff, rgba(255,255,255,0.4)); margin-bottom: 10px;"></div>
+          <p class="projects-subtitle">Uma seleção dos meus projetos pessoais e profissionais</p>
+          <div class="projects-grid">
+
+            <div class="project-card fade-in">
+              <div class="project-card-header">
+                <span class="project-type">Website</span>
+              </div>
+              <h3>Website SVO</h3>
+              <p>Site institucional desenvolvido para apresentar serviços e informações de forma clara e atrativa, com design responsivo e navegação intuitiva.</p>
+              <div class="project-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/paulofontes-cyber/Website-SVO" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+
+            <div class="project-card fade-in">
+              <div class="project-card-header">
+                <span class="project-type">Mobile App</span>
+              </div>
+              <h3>Oishii</h3>
+              <p>Aplicativo mobile com interface encantadora e temática japonesa, focado em experiências visuais cativantes. Ideal para estudos, aprendizado de Flutter ou desenvolvimento criativo com foco em UI/UX.</p>
+              <div class="project-tags">
+                <span class="tag">Flutter</span>
+                <span class="tag">Dart</span>
+                <span class="tag">UI/UX</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/raissaand/Oishii" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+
+            <div class="project-card fade-in">
+              <div class="project-card-header">
+                <span class="project-type">Sistema Web</span>
+              </div>
+              <h3>Bonsae</h3>
+              <p>Sistema de Relatórios Acadêmicos Assíncronos — plataforma que facilita a gestão e entrega de relatórios acadêmicos de forma assíncrona, otimizando o fluxo entre alunos e orientadores. Construído com Laravel 10.x e suporte a múltiplos bancos de dados.</p>
+              <div class="project-tags">
+                <span class="tag">PHP 8.2+</span>
+                <span class="tag">Laravel 10.x</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">SQLite</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/raissaand/bonsae" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+
+            <div class="project-card fade-in">
+              <div class="project-card-header">
+                <span class="project-type figma-badge">Figma</span>
+              </div>
+              <h3>Jota Nunes — Site</h3>
+              <p>Projeto de site desenvolvido em Figma para o cliente Jota Nunes. Design completo com identidade visual, prototipação de telas e fluxo de navegação definidos.</p>
+              <div class="project-tags">
+                <span class="tag">Figma</span>
+                <span class="tag">UI/UX</span>
+                <span class="tag">Prototipação</span>
+              </div>
+              <div class="project-links">
+                <a href="https://www.figma.com/design/uxwuNwpQgbfX5eOc4Ju85K/JOTANUNES?node-id=17-127&t=g8S11OcJo9NZV7Jz-0" target="_blank"><i class="fab fa-figma"></i> Ver no Figma</a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="get-in-touch fade-in" id="contato">
+          <h2>Entre em contato</h2>
+          <div class="section-divider"></div>
+          <p class="get-in-touch-subtitle">Tem um projeto em mente ou quer discutir oportunidades? Adoraria ouvir você!</p>
+          <div class="get-in-touch-container">
+            <div class="contact-form">
+              <form id="contact-form" action="https://formsubmit.co/raissaandradesantos8@gmail.com" method="POST">
+                <h3>Formulário de Contato</h3>
+                <div class="form-group">
+                  <label for="name">Nome</label>
+                  <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                  <label for="subject">Assunto</label>
+                  <input type="text" id="subject" name="subject">
+                </div>
+                <div class="form-group">
+                  <label for="message">Mensagem</label>
+                  <textarea id="message" name="message" required></textarea>
+                </div>
+                <input type="hidden" name="_captcha" value="false">
+                <button type="submit" class="submit-button">Enviar</button>
+              </form>
+              <div id="status-message" style="margin-top:15px;font-weight:bold;"></div>
+            </div>
+            <div class="contact-info">
+              <div class="info-card">
+                <i class="fas fa-envelope"></i>
+                <div class="info-text">
+                  <h3>Email</h3>
+                  <p><a href="mailto:raissaandradesantos8@gmail.com">raissaandradesantos8@gmail.com</a></p>
+                </div>
+              </div>
+              <div class="info-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="info-text">
+                  <h3>Localização</h3>
+                  <p>Aracaju-SE</p>
+                </div>
+              </div>
+              <div class="info-card">
+                <i class="fas fa-phone"></i>
+                <div class="info-text">
+                  <h3>Telefone</h3>
+                  <p></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="main-footer">
+          <div class="footer-content">
+            <p>&copy; 2025 Raissa Andrade. Todos os direitos reservados.</p>
+            <div class="footer-social">
+              <a href="https://github.com/raissaand" target="_blank"><i class="fab fa-github"></i></a>
+              <a href="https://linkedin.com/in/raissa-andrade-6b519b303" target="_blank"><i class="fab fa-linkedin"></i></a>
+              <a href="mailto:raissaandradesantos8@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </main>
+
+    <script>
+      // Fade-in ao rolar
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+      // Header esconde ao rolar
+      const header = document.getElementById('main-header');
+      let lastScrollTop = 0;
+      window.addEventListener('scroll', function () {
+        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        header.classList.toggle('hidden', scrollTop > lastScrollTop && scrollTop > 60);
+        lastScrollTop = scrollTop;
+      });
+
+      // Form submit
+      document.addEventListener('DOMContentLoaded', function () {
+        const contactForm = document.getElementById('contact-form');
+        const statusMessage = document.getElementById('status-message');
+        contactForm.addEventListener('submit', async function (event) {
+          event.preventDefault();
+          const form = event.target;
+          try {
+            const response = await fetch(form.action, {
+              method: form.method,
+              body: new FormData(form),
+              headers: { 'Accept': 'application/json' }
+            });
+            if (response.ok) {
+              statusMessage.textContent = 'Mensagem enviada com sucesso! Em breve entrarei em contato.';
+              statusMessage.style.color = 'green';
+              form.reset();
+            } else {
+              statusMessage.textContent = 'Erro ao enviar. Tente novamente.';
+              statusMessage.style.color = 'red';
+            }
+          } catch {
+            statusMessage.textContent = 'Erro de conexão. Tente novamente mais tarde.';
+            statusMessage.style.color = 'red';
+          }
+        });
+      });
+    </script>
+
+    </body>
+    </html>
